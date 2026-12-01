@@ -38,9 +38,9 @@ export function EnterpriseBento() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-[-0.035em] leading-[1.08] text-[var(--text-main)] font-sans-tight mb-4"
         >
-          Precision Architecture. <br />
+          {servicesContent.headingPrimary} <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-sky-300 dark:via-blue-300 dark:to-violet-400 font-light">
-            Engineered for Scale.
+            {servicesContent.headingAccent}
           </span>
         </motion.h2>
 

@@ -362,7 +362,7 @@ const DEFAULT_ITEMS: MagicBentoItem[] = [
     {
         label: 'Statutory Social Security',
         title: 'EPFO & ESIC Governance',
-        description: 'Automated pre-15th monthly ECR filing protocol and UAN KYC validation with 100% zero-penalty record.',
+        description: 'Automated pre-15th monthly ECR filing protocol and UAN KYC validation designed to minimise compliance risks and penalties.',
         visual: 'analytics'
     },
     {
@@ -390,13 +390,13 @@ const DEFAULT_ITEMS: MagicBentoItem[] = [
     {
         label: 'Regulatory Liaison',
         title: 'Department Portal Synchronization',
-        description: 'Direct institutional reconciliation across EPFO, ESIC, GSTN, TRACES, and State Commercial Establishment portals.',
+        description: 'Streamlined coordination for EPFO, ESIC, GST, and applicable State Labour Department portals, supporting registrations, statutory filings, reconciliations and compliance tracking.',
         visual: 'integration'
     },
     {
         label: 'Global Credibility',
         title: 'ISO 27001 & 9001 Certifications',
-        description: 'End-to-end information security (ISMS) implementation, forensic gap audits, and CMMI appraisal advisory for global RFPs.',
+        description: 'Professional support for ISO 9001 Quality Management and ISO/IEC 27001 Information Security Management implementation, documentation, internal audit preparation and certification coordination, along with POSH policy and Internal Committee setup assistance.',
         visual: 'security'
     }
 ];
@@ -627,7 +627,7 @@ const CollaborationVisual = () => (
             style={vars({ '--x': '58%', '--y': '52%', '--i': 0, '--path': 'magic-bento-path-a' })}
         >
             {ARROW}
-            <span className={NAME_PRIMARY_CLASS}>Adv. Gokul</span>
+            <span className={NAME_PRIMARY_CLASS}>Advisor Gokul</span>
         </span>
         <span
             className={CURSOR_SECONDARY_CLASS}
@@ -640,10 +640,10 @@ const CollaborationVisual = () => (
 );
 
 const STEPS = [
-    { label: 'Audit', time: 'Day 1' },
-    { label: 'Reconcile', time: 'Day 4' },
-    { label: 'Verify', time: 'Day 7' },
-    { label: 'Autopilot', time: 'Day 10' }
+    { label: 'HR Audit', time: 'Day 1' },
+    { label: 'HR Reconcile', time: 'Day 4' },
+    { label: 'HR Verification', time: 'Day 7' },
+    { label: 'HR Autopilot', time: 'Day 10' }
 ];
 
 const AutomationVisual = () => (
@@ -653,7 +653,7 @@ const AutomationVisual = () => (
                 <GitBranch className="w-3.5 h-3.5 text-blue-500" strokeWidth={2} />
             </span>
             <span className={FLOW_COPY_CLASS}>
-                <span className={FLOW_NAME_CLASS}>ECR Protocol</span>
+                <span className={FLOW_NAME_CLASS}>HR Operations Protocol</span>
                 <span className={FLOW_HASH_CLASS}>Pre-15th Auto</span>
             </span>
         </div>

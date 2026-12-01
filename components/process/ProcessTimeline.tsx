@@ -9,9 +9,14 @@ import {
   Clock,
   FileCheck,
   Sparkles,
+  ClipboardList,
+  Settings,
+  Layers,
 } from 'lucide-react'
 import { processContent, type BlueprintPhase } from '@/src/content/megovista'
 import { ROUTES } from '@/src/constants/routes'
+
+const PHASE_ICONS = [ClipboardList, Settings, ShieldCheck, Layers]
 
 export function ProcessTimeline() {
   const [activePhaseIndex, setActivePhaseIndex] = useState<number>(0)
@@ -110,20 +115,21 @@ export function ProcessTimeline() {
               <div className="mt-6 space-y-2 pt-6 border-t border-[var(--border-subtle)]">
                 {phases.map((phase, idx) => {
                   const isActive = activePhaseIndex === idx
+                  const PhaseIcon = PHASE_ICONS[idx] || ShieldCheck
                   return (
                     <button
                       key={phase.number}
                       type="button"
                       onClick={() => scrollToPhase(idx)}
-                      className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-2 p-3 rounded-xl text-left transition-all cursor-pointer ${
                         isActive
                           ? 'bg-gradient-to-r from-blue-600/10 to-violet-600/10 border border-blue-500/30'
                           : 'hover:bg-black/5 dark:hover:bg-white/5 border border-transparent'
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <span
-                          className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-mono font-medium ${
+                          className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-mono font-medium shrink-0 ${
                             isActive
                               ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white'
                               : 'bg-black/5 dark:bg-white/10 text-[var(--text-muted)]'
@@ -131,8 +137,13 @@ export function ProcessTimeline() {
                         >
                           {phase.number}
                         </span>
+                        <PhaseIcon
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            isActive ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--text-muted)]'
+                          }`}
+                        />
                         <span
-                          className={`text-xs sm:text-sm ${
+                          className={`text-xs sm:text-sm truncate ${
                             isActive
                               ? 'font-medium text-[var(--text-main)]'
                               : 'font-light text-[var(--text-muted)]'
@@ -141,7 +152,7 @@ export function ProcessTimeline() {
                           {phase.title}
                         </span>
                       </div>
-                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                      <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
                         {phase.timeframe}
                       </span>
                     </button>
@@ -196,7 +207,7 @@ export function ProcessTimeline() {
                     </div>
 
                     <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 text-[var(--text-muted)]">
-                      Megovista Standard
+                      {processContent.standardBadge}
                     </span>
                   </div>
 
@@ -239,10 +250,10 @@ export function ProcessTimeline() {
                   <div className="mt-6 pt-4 border-t border-[var(--border-subtle)]/60 flex items-center justify-between text-[11px] text-[var(--text-muted)] font-mono">
                     <span className="flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-violet-500" />
-                      Section 14B / 7Q Risk Shielded
+                      {processContent.assuranceBadgeLeft}
                     </span>
                     <span className="text-blue-600 dark:text-blue-400 font-medium">
-                      Zero Penalty Protocol
+                      {processContent.assuranceBadgeRight}
                     </span>
                   </div>
                 </div>

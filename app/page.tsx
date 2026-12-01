@@ -7,6 +7,7 @@ import ExecutiveDirectorate from '@/components/about/ExecutiveDirectorate'
 import FaqSection from '@/components/faq/FaqSection'
 import ContactSection from '@/components/contact/ContactSection'
 import Footer from '@/components/Footer'
+import FloatingActions from '@/components/floating/FloatingActions'
 
 export default function Page() {
   return (
@@ -40,6 +41,9 @@ export default function Page() {
 
       {/* Stacked Card Executive Footer */}
       <Footer />
+
+      {/* Sticky Bottom-Right Controls: Scroll-to-Top & WhatsApp */}
+      <FloatingActions />
     </div>
   )
 }
