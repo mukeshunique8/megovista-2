@@ -27,7 +27,89 @@ export const introContent = {
 export const bentoFigures = {
   socialSecurity: { value: "Pre-15th", note: "Monthly ECR cycle" },
   payroll: { value: "Forms A–E", note: "Statutory registers" },
+  development: { platforms: ["Web", "iOS", "Android"] },
+  marketing: {
+    channels: ["SEO", "Social", "Ads", "Email"],
+    funnel: ["Awareness", "Engagement", "Enquiries"],
+  },
 }
+
+export type ServiceBentoVisual =
+  | "analytics"
+  | "dashboard"
+  | "collaboration"
+  | "automation"
+  | "integration"
+  | "security"
+  | "devices"
+  | "growth"
+
+export interface ServiceBentoItem {
+  label: string
+  title: string
+  description: string
+  visual: ServiceBentoVisual
+  colSpan?: number
+  rowSpan?: number
+}
+
+// ─── SERVICES BENTO GRID (rendered by components/bento/EnterpriseBento) ─────
+export const servicesBentoItems: ServiceBentoItem[] = [
+  {
+    label: "Statutory Social Security",
+    title: "EPFO & ESIC Governance",
+    description: "Structured pre-15th monthly ECR filing protocol and UAN KYC validation designed to minimise compliance risks and penalties.",
+    visual: "analytics",
+  },
+  {
+    label: "Workforce Operations",
+    title: "Multi-State Payroll & Registers",
+    description: "Wage computations, TDS/PT withholdings, and statutory Labour Act registers (Forms A–E).",
+    visual: "dashboard",
+  },
+  {
+    label: "Workplace Safety & ICC",
+    title: "POSH Committee & Legal Advisory",
+    description: "Mandatory POSH policy drafting, senior external member appointment, bilingual staff sensitization workshops, and annual employer filings.",
+    visual: "collaboration",
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    label: "Ten-Day Onboarding",
+    title: "From Audit to Autopilot Engine",
+    description: "Structured 4-stage operational blueprint moving enterprise entities from diagnostic gap audit to steady, well-run compliance operations.",
+    visual: "automation",
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    label: "Regulatory Liaison",
+    title: "Department Portal Synchronization",
+    description: "Streamlined coordination for EPFO, ESIC, GST, and applicable State Labour Department portals, supporting registrations, statutory filings, reconciliations and compliance tracking.",
+    visual: "integration",
+  },
+  {
+    label: "Global Credibility",
+    title: "ISO 27001 & 9001 Certifications",
+    description: "Professional support for ISO 9001 Quality Management and ISO/IEC 27001 Information Security Management implementation, documentation, internal audit preparation and certification coordination, along with POSH policy and Internal Committee setup assistance.",
+    visual: "security",
+  },
+  {
+    label: "Digital Products",
+    title: "Website & Mobile App Development",
+    description: "Responsive business websites, custom web applications, and iOS & Android mobile apps — designed, built, and maintained around how your teams and customers work.",
+    visual: "devices",
+    colSpan: 2,
+  },
+  {
+    label: "Growth Marketing",
+    title: "Digital Marketing & Brand Reach",
+    description: "SEO, social media management, performance ads, and email campaigns planned around your audience, with clear monthly reporting on reach and enquiries.",
+    visual: "growth",
+    colSpan: 2,
+  },
+]
 
 // ─── HERO SECTION CONTENT ───────────────────────────────────────────────────
 export const heroContent = {
@@ -46,8 +128,8 @@ export const heroContent = {
   },
   image: "/images/hero-modern-hr.jpg",
   metrics: [
-    { value: "100%", label: "Filing accuracy rate across EPFO, ESIC & GST" },
-    { value: "Zero", label: "Statutory penalty default record since inception" },
+    { value: "Pre-15th", label: "Monthly filing cycle across EPFO, ESIC & GST" },
+    { value: "End-to-end", label: "Statutory filings managed under one roof" },
     { value: "11+", label: "Turnkey statutory & certification frameworks" },
     { value: "500+", label: "Workforce scalability — scaling with your growth" },
   ],
@@ -58,8 +140,8 @@ export const heroContent = {
     { value: "ISO · POSH", label: "Certification & workplace" },
   ],
   telemetryPills: [
-    { label: "EPFO & ESIC Status", status: "100% On-Time Protocol" },
-    { label: "Zero Liability Defaults", status: "Sec 14B & 7Q Risk Shield" },
+    { label: "EPFO & ESIC Status", status: "Pre-15th Filing Protocol" },
+    { label: "Liability Risk Review", status: "Sec 14B & 7Q Exposure Checks" },
   ],
 }
 
@@ -73,7 +155,7 @@ export interface ServicePillar {
   title: string
   tagline: string
   description: string
-  image: string
+  image?: string
   deliverables: string[]
   highlight: string
 }
@@ -82,9 +164,9 @@ export const servicesContent = {
   eyebrow: "Core Capabilities",
   headingPrimary: "Precision HR & Compliance.",
   headingAccent: "Built for Scale.",
-  title: "Four Pillars. Total Compliance.",
+  title: "Six Pillars. One Partner.",
   subtitle:
-    "Everything ambitious companies need to maintain pristine regulatory governance, safe workplaces, and international enterprise credibility.",
+    "Everything ambitious companies need — pristine regulatory governance, safe workplaces, enterprise credibility, and a digital presence built to grow with them.",
   deliverablesLabel: "Key Deliverables",
   ctaLabel: "Request scope details",
   pillars: [
@@ -102,7 +184,7 @@ export const servicesContent = {
         "Employment contracts, offer letters & HR policies",
         "Payment of Gratuity Act computation & setup",
       ],
-      highlight: "Guaranteed Accuracy",
+      highlight: "Verified at Every Step",
     },
     {
       id: "epfo-esic",
@@ -110,11 +192,11 @@ export const servicesContent = {
       title: "Statutory Social Security",
       tagline: "EPFO & ESIC Administration",
       description:
-        "Turnkey registration, Universal Account Number (UAN) generation, 100% KYC seeding, and automated monthly ECR filings before the 15th.",
+        "Turnkey registration, Universal Account Number (UAN) generation, complete KYC seeding, and automated monthly ECR filings before the 15th.",
       image: "/images/services-compliance.jpg",
       deliverables: [
         "Fast-track EPFO & ESIC entity registration",
-        "Zero-penalty monthly ECR returns filing",
+        "Timely monthly ECR returns filing",
         "UAN generation & Aadhaar/Bank KYC verification",
         "PF withdrawal, transfer & death claim assistance",
       ],
@@ -152,6 +234,36 @@ export const servicesContent = {
       ],
       highlight: "Enterprise RFP Advantage",
     },
+    {
+      id: "web-mobile",
+      number: "05",
+      title: "Website & Mobile Development",
+      tagline: "Digital Products for Growing Businesses",
+      description:
+        "Responsive business websites, custom web applications, and iOS & Android apps — from discovery and UI/UX design to launch, hosting, and ongoing maintenance.",
+      deliverables: [
+        "Corporate & business websites (responsive, SEO-ready)",
+        "Custom web applications & client/employee portals",
+        "iOS & Android mobile app design and development",
+        "Hosting, maintenance & post-launch support",
+      ],
+      highlight: "Design to Deployment",
+    },
+    {
+      id: "digital-marketing",
+      number: "06",
+      title: "Digital Marketing",
+      tagline: "Visibility, Reach & Enquiries",
+      description:
+        "Search engine optimisation, social media management, performance advertising, and email campaigns planned around your audience, with transparent monthly reporting.",
+      deliverables: [
+        "Search engine optimisation (SEO) & local listings",
+        "Social media strategy, content & page management",
+        "Google & Meta performance ad campaigns",
+        "Email campaigns & monthly performance reports",
+      ],
+      highlight: "Measured Monthly",
+    },
   ] as ServicePillar[],
 }
 
@@ -172,8 +284,8 @@ export const processContent = {
     "A transparent, milestone-driven roadmap that transforms complex HR processes into streamlined, efficient, and compliant workforce operations.",
   ctaLabel: "Get Started with Megovista",
   deliverablesHeading: "Phase Deliverables",
-  assuranceBadgeLeft: "Section 14B / 7Q Risk Shielded",
-  assuranceBadgeRight: "Proactive Compliance Assurance",
+  assuranceBadgeLeft: "Section 14B / 7Q Risk Review",
+  assuranceBadgeRight: "Proactive Compliance Support",
   standardBadge: "Megovista Standard",
   phases: [
     {
@@ -210,7 +322,7 @@ export const processContent = {
       title: "HR Compliance Verification",
       tagline: "Pre-15th Protocol & Statutory Validation",
       description:
-        "Our compliance desk validates payroll withholdings, verifies statutory challan accuracy, and tests end-to-end filing workflows to ensure error-free monthly execution.",
+        "Our compliance desk validates payroll withholdings, verifies statutory challan accuracy, and tests end-to-end filing workflows to support smooth, accurate monthly execution.",
       deliverables: [
         "Timely ECR and challan verification across PF & ESI",
         "Pre-15th submission readiness & accuracy checks",
@@ -327,11 +439,11 @@ export const faqContent = {
     },
     {
       q: "What are the penalties for late PF & ESI monthly ECR filings?",
-      a: "Late ECR filing after the 15th attracts Section 14B penal damages (ranging up to 100% of arrears) plus Section 7Q mandatory interest at 12% per annum. More critically, revenue recovery officers can freeze company bank accounts and issue warrants to directors. Megovista enforces a strict pre-15th protocol with a zero-penalty guarantee.",
+      a: "Late ECR filing after the 15th attracts Section 14B penal damages (ranging up to 100% of arrears) plus Section 7Q mandatory interest at 12% per annum. More critically, revenue recovery officers can freeze company bank accounts and issue warrants to directors. Megovista follows a structured pre-15th filing protocol designed to keep you ahead of these deadlines.",
     },
     {
       q: "Can Megovista manage workforce compliance across multiple Indian states?",
-      a: "Yes. For enterprises with teams, branches, or remote staff across Delhi, Karnataka, Maharashtra, Tamil Nadu, Telangana, and other states, Megovista sets up state sub-codes, coordinates state-specific Professional Tax (PT), and ensures local Shops and Commercial Establishments compliance.",
+      a: "Yes. For enterprises with teams, branches, or remote staff across Delhi, Karnataka, Maharashtra, Tamil Nadu, Telangana, and other states, Megovista sets up state sub-codes, coordinates state-specific Professional Tax (PT), and manages local Shops and Commercial Establishments compliance.",
     },
     {
       q: "How does ISO 9001 and ISO 27001 (ISMS) help in winning Tier-1 clients?",
@@ -339,7 +451,7 @@ export const faqContent = {
     },
     {
       q: "How does the onboarding transition work if we already have a consultant?",
-      a: "We execute a seamless 10-day handover without business interruption. Our team performs a forensic audit on day 1 to catch past mismatches, reconciles portal KYC data, updates DSC credentials, and builds a master compliance calendar. Your team never misses a filing deadline during transition.",
+      a: "We execute a seamless 10-day handover without business interruption. Our team performs a forensic audit on day 1 to catch past mismatches, reconciles portal KYC data, updates DSC credentials, and builds a master compliance calendar. Every filing deadline is tracked closely throughout the transition.",
     },
   ],
 }
@@ -368,6 +480,8 @@ export const contactContent = {
       "ISO 9001 / ISO 27001 Certification",
       "Commercial Tax (GST / MSME / DSC)",
       "Multi-State Expansion Advisory",
+      "Website & Mobile App Development",
+      "Digital Marketing (SEO / Social / Ads)",
     ],
   },
   headquarters: {
@@ -395,7 +509,9 @@ export const contactContent = {
 
 // ─── FOOTER CONTENT ────────────────────────────────────────────────────────
 export const footerContent = {
-  bio: "Turnkey HR operations, statutory governance (EPFO, ESIC, GST, Labour Laws), and ISO/CMMI certification advisory for scaling enterprises.",
+  headlinePrimary: "Precision compliance.",
+  headlineAccent: "Built to scale.",
+  bio: "Turnkey HR operations, statutory governance (EPFO, ESIC, GST, Labour Laws), ISO/CMMI certification advisory, plus website, mobile app, and digital marketing services for scaling enterprises.",
   operatingHoursLabel: "Operating Hours",
   navigationHeading: "Navigation",
   inquiriesHeading: "Direct Inquiries",
@@ -468,7 +584,7 @@ export const growthTimelineMilestones: GrowthTimelineMilestone[] = [
   {
     stage: '500+',
     title: 'Enterprise authority',
-    desc: 'ISO, ISMS and CMMI certification, with a zero-penalty record behind you.',
+    desc: 'ISO, ISMS and CMMI certification, backed by a disciplined compliance process.',
     x: 1110,
     y: 120,
     placement: 'bottom',
@@ -503,7 +619,7 @@ export const agencyProjects: AgencyProject[] = [
     client: "Precision Engineering & Manufacturing",
     category: "EPFO & ESIC Governance",
     year: "2024",
-    status: "100% Zero Penalty",
+    status: "Pre-15th Protocol",
     image: "/images/services-compliance.jpg",
     colSpan: "md:col-span-2",
     description: "Complete remediation of historical PF arrears, damages mitigation under Section 14B, and implementation of automated pre-15th ECR filing protocol.",
@@ -668,7 +784,7 @@ export const agencyManifesto = {
   paragraphs: [
     "Compliance is not bureaucratic friction — when engineered properly, it is the ultimate competitive moat. We build corporate operating systems that remove the threat of statutory defaults, penalty compounding, and director personal liability.",
     "We believe in mathematical precision. In statutory social security, a single misplaced KYC detail or delayed filing after the 15th results in compounding damages under Sections 14B and 7Q. Megovista enforces a strict pre-15th protocol backed by automated audits, certified DSC security, and seasoned legal advisory.",
-    "Whether your enterprise is hiring its 10th employee or scaling past 500 across multiple Indian states, Megovista guarantees total regulatory peace of mind.",
+    "Whether your enterprise is hiring its 10th employee or scaling past 500 across multiple Indian states, Megovista helps you stay on top of every regulatory obligation.",
   ],
   stats: [
     { value: 360, suffix: "°", label: "End-to-End HR Solutions" },
@@ -693,7 +809,7 @@ export const agencyMarquee = [
   "MEGOVISTA HR SOLUTIONS",
   "STATUTORY SOCIAL SECURITY",
   "EPFO & ESIC PRE-15TH PROTOCOL",
-  "ZERO PENALTY TRACK RECORD",
+  "PROACTIVE COMPLIANCE CALENDAR",
   "LABOUR LAW GOVERNANCE",
   "CHENNAI HEADQUARTERS",
   "ISO 9001 & ISO 27001 ADVISORY",

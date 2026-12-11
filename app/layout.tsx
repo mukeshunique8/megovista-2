@@ -35,9 +35,9 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Megovista HR Solutions — Compliance simplified. Growth assured.',
+  title: 'Megovista HR Solutions — Compliance simplified. Built for growth.',
   description:
-    'Megovista connects HR operations, statutory compliance (PF, ESI, GST, Labour Laws), and organisational certification (ISO, ISMS, CMMI) for ambitious businesses.',
+    'Megovista connects HR operations, statutory compliance (PF, ESI, GST, Labour Laws), organisational certification (ISO, ISMS, CMMI), website & mobile app development, and digital marketing for ambitious businesses.',
   icons: {
     icon: '/megovista-emblem.png',
   },

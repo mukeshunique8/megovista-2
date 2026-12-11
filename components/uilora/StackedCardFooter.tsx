@@ -43,9 +43,9 @@ export const StackedCardFooter = () => {
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-[-0.03em] leading-[1.1] font-sans-tight text-[var(--text-main)]">
-                Precision compliance. <br />
+                {footerContent.headlinePrimary} <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-violet-600 dark:from-sky-300 dark:to-violet-400 font-light">
-                  Assured scale.
+                  {footerContent.headlineAccent}
                 </span>
               </h2>
 

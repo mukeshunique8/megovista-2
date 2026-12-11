@@ -19,13 +19,25 @@ import {
     FileSpreadsheet,
     Scale,
     Sparkles,
-    Lock
+    Lock,
+    Search,
+    Share2,
+    Megaphone,
+    Mail
 } from 'lucide-react';
 import { bentoFigures } from '@/src/content/megovista';
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export type MagicBentoVisual = 'analytics' | 'dashboard' | 'collaboration' | 'automation' | 'integration' | 'security';
+export type MagicBentoVisual =
+    | 'analytics'
+    | 'dashboard'
+    | 'collaboration'
+    | 'automation'
+    | 'integration'
+    | 'security'
+    | 'devices'
+    | 'growth';
 
 export interface MagicBentoItem {
     id?: string | number;
@@ -270,6 +282,37 @@ const SETTING_CLASS =
     "magic-bento__setting relative box-border flex h-8 flex-none items-center gap-2 rounded-[var(--mb-inner-radius)] pr-2 pl-2.5 text-[12.5px] leading-4 font-medium text-[color:var(--mb-ink)] [background:var(--mb-tile)] [box-shadow:var(--mb-tile-shadow)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] after:[box-shadow:inset_0_0_0_1px_var(--mb-tile-edge),inset_0_1px_0_var(--mb-tile-highlight)]";
 const SETTING_LABEL_CLASS = 'overflow-hidden text-ellipsis whitespace-nowrap';
 const SWITCH_CLASS = 'magic-bento__switch relative ml-auto h-4 w-[26px] flex-none rounded-lg';
+// Website & mobile development visual
+const DEVICES_CLASS = 'magic-bento__devices relative flex min-h-0 flex-1 items-stretch gap-3';
+const BROWSER_CLASS =
+    'magic-bento__build relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-[var(--mb-inner-radius)] [background:var(--mb-well)] [box-shadow:inset_0_0_0_1px_var(--mb-well-edge)]';
+const BROWSER_BAR_CLASS = 'flex flex-none items-center gap-1 px-2.5 py-1.5 [border-bottom:1px_solid_var(--mb-well-edge)]';
+const BROWSER_DOT_CLASS = 'h-1.5 w-1.5 flex-none rounded-full [background:var(--mb-line)]';
+const PLATFORMS_CLASS = 'ml-auto flex items-center gap-1';
+const PLATFORM_CLASS =
+    'magic-bento__build rounded-[5px] px-1.5 py-px text-[9.5px] leading-[13px] font-semibold text-[color:var(--mb-muted)] [background:var(--mb-tile)]';
+const PAGE_CLASS = 'flex min-h-0 flex-1 gap-2.5 p-2.5';
+const PAGE_HERO_CLASS = 'magic-bento__build w-[36%] flex-none rounded-[5px] bg-[rgba(var(--mb-accent-rgb),0.22)]';
+const PAGE_COL_CLASS = 'flex min-w-0 flex-1 flex-col justify-center gap-1.5';
+const BUILD_LINE_CLASS = `${LINE_CLASS} magic-bento__build`;
+const PHONE_CLASS =
+    'magic-bento__build relative flex w-[clamp(44px,13cqw,62px)] flex-none flex-col gap-1.5 overflow-hidden rounded-[10px] px-1.5 pt-3.5 pb-1.5 [background:var(--mb-well)] [box-shadow:inset_0_0_0_1px_var(--mb-well-edge)]';
+const PHONE_NOTCH_CLASS = 'absolute top-1.5 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full [background:var(--mb-line)]';
+const PHONE_HERO_CLASS = 'h-[34%] flex-none rounded-[4px] bg-[rgba(var(--mb-accent-rgb),0.55)]';
+const PHONE_LINE_CLASS = 'h-1 w-[var(--w)] flex-none rounded-[2px] [background:var(--mb-line)]';
+const PHONE_TABS_CLASS = 'mt-auto flex justify-around';
+const PHONE_TAB_CLASS = 'h-1 w-1 rounded-full [background:var(--mb-faint)]';
+// Digital marketing visual
+const GROWTH_CLASS = 'magic-bento__growth flex min-h-0 flex-1 items-center gap-4';
+const CHANNELS_CLASS = 'grid w-[46%] flex-none grid-cols-2 gap-1.5';
+const CHANNEL_CLASS =
+    "magic-bento__build relative box-border flex h-7 min-w-0 items-center gap-1.5 rounded-[var(--mb-inner-radius)] px-2 text-[11px] leading-4 font-medium text-[color:var(--mb-ink)] [background:var(--mb-tile)] [box-shadow:var(--mb-tile-shadow)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] after:[box-shadow:inset_0_0_0_1px_var(--mb-tile-edge),inset_0_1px_0_var(--mb-tile-highlight)]";
+const FUNNEL_CLASS = 'flex min-w-0 flex-1 flex-col justify-center gap-2';
+const FUNNEL_ROW_CLASS = 'flex min-w-0 items-center gap-2.5';
+const FUNNEL_LABEL_CLASS = 'w-[68px] flex-none overflow-hidden text-ellipsis whitespace-nowrap text-[11px] leading-4 text-[color:var(--mb-muted)]';
+const FUNNEL_TRACK_CLASS = 'relative h-2 min-w-0 flex-1 overflow-hidden rounded-full [background:var(--mb-well)] [box-shadow:inset_0_0_0_1px_var(--mb-well-edge)]';
+const FUNNEL_FILL_CLASS =
+    'magic-bento__reach absolute inset-y-0 left-0 w-[var(--w)] origin-left rounded-full bg-[rgba(var(--mb-accent-rgb),var(--a))]';
 
 const SCRIM_STYLE: CSSProperties = {
     background:
@@ -314,6 +357,9 @@ const STYLE = `
 @container (max-height: 78px){.magic-bento__setting ~ .magic-bento__setting{display: none}}
 @container (max-height: 60px){.magic-bento__hub{display: none}}
 @container (max-height: 38px){.magic-bento__shield,.magic-bento__chart,.magic-bento__bars{visibility: hidden}}
+@container (max-height: 52px){.magic-bento__devices,.magic-bento__growth{visibility: hidden}}
+.magic-bento[data-motion] .magic-bento__build{animation: magic-bento-rise 620ms var(--mb-spring) calc(var(--mb-delay) + 200ms + var(--i, 0) * 80ms) both paused}
+.magic-bento[data-motion] .magic-bento__reach{animation: magic-bento-reach 900ms cubic-bezier(0.22,1,0.36,1) calc(var(--mb-delay) + 420ms + var(--i, 0) * 140ms) both paused}
 .magic-bento__switch{position: relative;width: 26px;height: 16px;flex: none;margin-left: auto;border-radius: 8px;background: rgb(var(--mb-accent-rgb));transition: background-color 220ms ease}
 .magic-bento__switch::after{content: '';position: absolute;top: 2px;left: 2px;width: 12px;height: 12px;border-radius: 50%;background: var(--mb-accent-ink);box-shadow: 0 1px 2px rgba(0,0,0,0.3);transform: translateX(10px);transition: transform 320ms var(--mb-spring)}
 .magic-bento__switch[data-off]{background: var(--mb-line)}
@@ -335,7 +381,7 @@ const STYLE = `
 .magic-bento[data-motion] .magic-bento__switch{animation: magic-bento-switch-track 420ms ease calc(var(--mb-delay) + 520ms + var(--i) * 200ms) both paused}
 .magic-bento[data-motion] .magic-bento__switch::after{animation: magic-bento-switch-knob 520ms var(--mb-spring) calc(var(--mb-delay) + 520ms + var(--i) * 200ms) both paused}
 .magic-bento[data-motion] .magic-bento__switch[data-off],.magic-bento[data-motion] .magic-bento__switch[data-off]::after{animation: none}
-.magic-bento[data-motion] .magic-bento__cell[data-state='in'] :is( .magic-bento__chart-line,.magic-bento__chart-area,.magic-bento__bar,.magic-bento__selection,.magic-bento__pending,.magic-bento__spinner,.magic-bento__done,.magic-bento__step-time,.magic-bento__rail-fill,.magic-bento__hub-node,.magic-bento__hub-links line,.magic-bento__switch ){animation-play-state: running}
+.magic-bento[data-motion] .magic-bento__cell[data-state='in'] :is( .magic-bento__chart-line,.magic-bento__chart-area,.magic-bento__bar,.magic-bento__selection,.magic-bento__pending,.magic-bento__spinner,.magic-bento__done,.magic-bento__step-time,.magic-bento__rail-fill,.magic-bento__hub-node,.magic-bento__hub-links line,.magic-bento__switch,.magic-bento__build,.magic-bento__reach ){animation-play-state: running}
 .magic-bento[data-motion] .magic-bento__cell[data-state='in'] .magic-bento__switch::after{animation-play-state: running}
 .magic-bento[data-motion] .magic-bento__cell[data-state='in'] .magic-bento__cursor{animation-play-state: running,paused}
 .magic-bento[data-motion] .magic-bento__cell[data-state='in'] .magic-bento__card[data-active] .magic-bento__cursor{animation-play-state: running,running}
@@ -352,6 +398,8 @@ const STYLE = `
 @keyframes magic-bento-spin{to{rotate: 360deg}}
 @keyframes magic-bento-check{from{opacity: 0;scale: 0.4}to{opacity: 1;scale: 1}}
 @keyframes magic-bento-rail{from{transform: scaleY(0)}to{transform: scaleY(1)}}
+@keyframes magic-bento-rise{from{opacity: 0;translate: 0 8px}to{opacity: 1;translate: 0 0}}
+@keyframes magic-bento-reach{from{transform: scaleX(0)}to{transform: scaleX(1)}}
 @keyframes magic-bento-packet{0%{top: var(--y);left: var(--x);opacity: 0}15%{opacity: 1}80%{opacity: 1}100%{top: 50%;left: 50%;opacity: 0}}
 @keyframes magic-bento-switch-track{from{background-color: var(--mb-line)}to{background-color: rgb(var(--mb-accent-rgb))}}
 @keyframes magic-bento-switch-knob{from{background: var(--mb-ink);transform: none}to{background: var(--mb-accent-ink);transform: translateX(10px)}}
@@ -738,13 +786,94 @@ const SecurityVisual = () => (
     </div>
 );
 
+const PAGE_LINES = ['88%', '64%', '76%', '42%'];
+const PHONE_LINES = ['90%', '62%', '78%'];
+
+const DevicesVisual = () => (
+    <div className={DEVICES_CLASS}>
+        <div className={BROWSER_CLASS} style={vars({ '--i': 0 })}>
+            <div className={BROWSER_BAR_CLASS}>
+                <span className={BROWSER_DOT_CLASS} />
+                <span className={BROWSER_DOT_CLASS} />
+                <span className={BROWSER_DOT_CLASS} />
+                <span className={PLATFORMS_CLASS}>
+                    {bentoFigures.development.platforms.map((platform, index) => (
+                        <span key={platform} className={PLATFORM_CLASS} style={vars({ '--i': index + 3 })}>
+                            {platform}
+                        </span>
+                    ))}
+                </span>
+            </div>
+            <div className={PAGE_CLASS}>
+                <span className={PAGE_HERO_CLASS} style={vars({ '--i': 1 })} />
+                <div className={PAGE_COL_CLASS}>
+                    {PAGE_LINES.map((width, index) => (
+                        <span key={width} className={BUILD_LINE_CLASS} style={vars({ '--w': width, '--i': index + 2 })} />
+                    ))}
+                </div>
+            </div>
+        </div>
+        <div className={PHONE_CLASS} style={vars({ '--i': 2 })}>
+            <span className={PHONE_NOTCH_CLASS} />
+            <span className={PHONE_HERO_CLASS} />
+            {PHONE_LINES.map(width => (
+                <span key={width} className={PHONE_LINE_CLASS} style={vars({ '--w': width })} />
+            ))}
+            <span className={PHONE_TABS_CLASS}>
+                <span className={PHONE_TAB_CLASS} />
+                <span className={PHONE_TAB_CLASS} />
+                <span className={PHONE_TAB_CLASS} />
+            </span>
+        </div>
+    </div>
+);
+
+const CHANNEL_ICONS = [Search, Share2, Megaphone, Mail];
+const FUNNEL_WIDTHS = ['100%', '72%', '46%'];
+const FUNNEL_ALPHAS = [0.28, 0.5, 1];
+
+const GrowthVisual = () => (
+    <div className={GROWTH_CLASS}>
+        <div className={CHANNELS_CLASS}>
+            {bentoFigures.marketing.channels.map((channel, index) => {
+                const Icon = CHANNEL_ICONS[index % CHANNEL_ICONS.length];
+                return (
+                    <span key={channel} className={CHANNEL_CLASS} style={vars({ '--i': index })}>
+                        <Icon className="w-3 h-3 flex-none text-blue-500 dark:text-blue-400" />
+                        <span className={SETTING_LABEL_CLASS}>{channel}</span>
+                    </span>
+                );
+            })}
+        </div>
+        <div className={FUNNEL_CLASS}>
+            {bentoFigures.marketing.funnel.map((stage, index) => (
+                <div key={stage} className={FUNNEL_ROW_CLASS}>
+                    <span className={FUNNEL_LABEL_CLASS}>{stage}</span>
+                    <span className={FUNNEL_TRACK_CLASS}>
+                        <span
+                            className={FUNNEL_FILL_CLASS}
+                            style={vars({
+                                '--w': FUNNEL_WIDTHS[index] ?? '40%',
+                                '--a': FUNNEL_ALPHAS[index] ?? 1,
+                                '--i': index
+                            })}
+                        />
+                    </span>
+                </div>
+            ))}
+        </div>
+    </div>
+);
+
 const VISUALS: Record<string, () => ReactNode> = {
     analytics: AnalyticsVisual,
     dashboard: DashboardVisual,
     collaboration: CollaborationVisual,
     automation: AutomationVisual,
     integration: IntegrationVisual,
-    security: SecurityVisual
+    security: SecurityVisual,
+    devices: DevicesVisual,
+    growth: GrowthVisual
 };
 
 const REPLAY = new Set([

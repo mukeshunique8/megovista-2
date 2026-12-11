@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react'
 import { useTheme } from 'next-themes'
 import { motion } from 'framer-motion'
 import { MagicBento } from '@/components/reactbits/MagicBento'
-import { servicesContent } from '@/src/content/megovista'
+import { servicesContent, servicesBentoItems } from '@/src/content/megovista'
 
 export function EnterpriseBento() {
   const { theme, resolvedTheme } = useTheme()
@@ -64,6 +64,7 @@ export function EnterpriseBento() {
         className="w-full"
       >
         <MagicBento
+          items={servicesBentoItems}
           theme={isDark ? 'dark' : 'light'}
           glowColor={isDark ? 'rgba(59, 130, 246, 0.85)' : 'rgba(29, 78, 216, 0.75)'}
           columns={4}
