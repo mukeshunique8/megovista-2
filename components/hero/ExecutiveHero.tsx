@@ -1,16 +1,71 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { motion, useReducedMotion, type Transition } from 'framer-motion'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { SplitText } from '@/components/reactbits/SplitText'
 import { GradientWaves } from '@/components/reactbits/GradientWaves'
+import { useIntroReady } from '@/components/intro/useIntroReady'
 import { heroContent } from '@/src/content/megovista'
+
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
+
+// One quick, smooth cascade: headline lines → copy → actions → scope strip.
+const T = {
+  line1: 0.05,
+  line2: 0.17,
+  copy: 0.32,
+  actions: 0.42,
+  strip: 0.52,
+  stripStep: 0.08,
+}
+
+/**
+ * Masked line reveal: the line slides up from behind an invisible clip edge.
+ * Animating the line as one element keeps gradient (bg-clip-text) fills intact.
+ */
+function RevealLine({
+  children,
+  ready,
+  delay,
+  className = '',
+}: {
+  children: React.ReactNode
+  ready: boolean
+  delay: number
+  className?: string
+}) {
+  const reduce = useReducedMotion()
+  return (
+    <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+      <motion.span
+        className={`block will-change-transform ${className}`}
+        initial={{ y: reduce ? 0 : '105%', opacity: reduce ? 0 : 1 }}
+        animate={ready ? { y: 0, opacity: 1 } : undefined}
+        transition={{ duration: reduce ? 0.35 : 0.85, delay, ease: EASE_OUT_EXPO }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  )
+}
+
+/** GPU-friendly fade-up (transform + opacity only) for supporting copy. */
+function useFadeUp(ready: boolean) {
+  const reduce = useReducedMotion()
+  return (delay: number) => ({
+    initial: reduce ? { opacity: 0 } : { opacity: 0, y: 16 },
+    animate: ready ? { opacity: 1, y: 0 } : undefined,
+    transition: { duration: reduce ? 0.35 : 0.7, delay, ease: EASE_OUT_EXPO } as Transition,
+    style: { willChange: 'transform, opacity' },
+  })
+}
 
 export function ExecutiveHero() {
   const { theme, resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+  const ready = useIntroReady()
+  const fadeUp = useFadeUp(ready)
 
   useEffect(() => {
     setMounted(true)
@@ -19,7 +74,7 @@ export function ExecutiveHero() {
   const isDark = mounted ? resolvedTheme === 'dark' || theme === 'dark' : true
 
   return (
-    <section id="home" className="relative h-[calc(100dvh-5rem)] min-h-[480px] max-h-[calc(100dvh-5rem)] w-full overflow-hidden flex flex-col justify-between pt-6 sm:pt-10 lg:pt-14 pb-8 sm:pb-12 lg:pb-14 px-6 sm:px-12 lg:px-20 bg-[var(--bg-primary)] text-[var(--text-main)] transition-colors duration-300">
+    <section id="home" className="relative min-h-[calc(100svh-5rem)] lg:h-[calc(100dvh-5rem)] lg:min-h-[600px] w-full overflow-hidden flex flex-col justify-between gap-12 pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12 lg:pb-14 px-6 sm:px-12 lg:px-20 bg-[var(--bg-primary)] text-[var(--text-main)] transition-colors duration-300">
       {/* ─── REACT BITS GRADIENT WAVES (DYNAMIC WEBGL BEHIND HERO) ─── */}
       <div
         aria-hidden="true"
@@ -63,47 +118,56 @@ export function ExecutiveHero() {
         <div className="absolute inset-0 dark:bg-radial dark:from-transparent dark:via-black/10 dark:to-black/55 pointer-events-none" />
       </div>
 
-      {/* ─── TOP LEFT: REFINED LIGHT TYPOGRAPHY DISPLAY HEADLINE ─── */}
-      <div className="relative z-10 max-w-5xl">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6.5rem] font-light tracking-[-0.035em] leading-[1.06] text-[var(--text-main)] font-sans-tight">
-          {/* Line 1: Crisp text, Refined Light Weight */}
-          <SplitText
-            text={heroContent.titlePrimary}
-            stagger={0.024}
-            startDelay={0.1}
-            className="block text-[var(--text-main)] font-light"
-          />
-
-          {/* Line 2: Soft Gradient (Blue to Violet) */}
-          <span className="block mt-0.5 sm:mt-1.5 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-[#BAE6FD] dark:via-[#93C5FD] dark:to-[#DDD6FE] font-light">
-            <SplitText
-              text={heroContent.titleAccent}
-              stagger={0.028}
-              startDelay={0.6}
-              className="inline-block"
-            />
-          </span>
+      {/* ─── TOP: EYEBROW BADGE + DISPLAY HEADLINE ─── */}
+      <div className="relative z-10 max-w-6xl">
+        <h1 className="text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-light tracking-[-0.04em] leading-[1.02] text-[var(--text-main)] font-sans-tight">
+          <RevealLine ready={ready} delay={T.line1}>
+            {heroContent.titlePrimary}
+          </RevealLine>
+          {/* Accent line: gradient lives on the moving element so bg-clip-text renders */}
+          <RevealLine
+            ready={ready}
+            delay={T.line2}
+            className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-[#BAE6FD] dark:via-[#93C5FD] dark:to-[#DDD6FE]"
+          >
+            {heroContent.titleAccent}
+          </RevealLine>
         </h1>
       </div>
 
-      {/* ─── BOTTOM RIGHT: SUBTITLE COPY & TRANSLUCENT GLASS PILL BUTTON ─── */}
-      <div className="relative z-10 flex flex-col items-start sm:items-end text-left sm:text-left ml-auto max-w-xs sm:max-w-sm md:max-w-md space-y-3.5 sm:space-y-4">
-        {/* Subtitle Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.75 }}
-          className="text-xs sm:text-sm md:text-[0.95rem] text-[var(--text-muted)] font-light leading-relaxed line-clamp-3 sm:line-clamp-none"
-        >
-          {heroContent.description}
-        </motion.p>
+      {/* ─── BOTTOM ROW: PROOF STRIP (LEFT) + COPY & CTAs (RIGHT) ─── */}
+      <div className="relative z-10 flex flex-col-reverse gap-10 lg:flex-row lg:items-end lg:justify-between">
+        {/* Proof strip */}
+        <dl className="grid grid-cols-3 gap-4 sm:gap-10 lg:max-w-xl">
+          {heroContent.highlights.map((item, i) => (
+            <motion.div
+              key={item.label}
+              {...fadeUp(T.strip + i * T.stripStep)}
+              className="border-l border-[var(--border-subtle)] dark:border-white/15 pl-3 sm:pl-5"
+            >
+              <dt className="sr-only">{item.label}</dt>
+              <dd className="text-lg sm:text-2xl lg:text-[1.65rem] font-light tracking-[-0.02em] leading-tight sm:whitespace-nowrap text-[var(--text-main)] tabular-nums">
+                {item.value}
+              </dd>
+              <dd className="mt-2 sm:mt-3 text-[10px] sm:text-xs font-medium uppercase tracking-[0.12em] text-[var(--text-muted)] leading-snug">
+                {item.label}
+              </dd>
+            </motion.div>
+          ))}
+        </dl>
 
-        {/* Dual Theme Glass Pill Button with Circle Arrow Badge */}
+        {/* Description + actions */}
+        <div className="flex flex-col items-start max-w-md lg:max-w-[27rem] space-y-6">
+          <motion.p
+            {...fadeUp(T.copy)}
+            className="text-sm sm:text-[0.95rem] md:text-base text-[var(--text-muted)] font-light leading-relaxed"
+          >
+            {heroContent.description}
+          </motion.p>
+
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.85 }}
-          className="pt-0.5"
+          {...fadeUp(T.actions)}
+          className="flex flex-wrap items-center gap-x-6 gap-y-4"
         >
           <a
             href={heroContent.ctaSecondary.href}
@@ -115,7 +179,19 @@ export function ExecutiveHero() {
             </span>
             <span>{heroContent.ctaSecondary.label}</span>
           </a>
+
+          <a
+            href={heroContent.ctaPrimary.href}
+            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium tracking-wide text-[var(--text-main)] transition-colors hover:text-[var(--primary)]"
+          >
+            <span className="relative">
+              {heroContent.ctaPrimary.label}
+              <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 group-hover:scale-x-100" />
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
         </motion.div>
+        </div>
       </div>
     </section>
   )

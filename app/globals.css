@@ -7,6 +7,19 @@
 @source '../components';
 @source '../src';
 
+/* ─── Intro loader tokens (theme-independent: the intro is always cinematic dark) ─── */
+:root {
+  --intro-bg: #050505;
+  --intro-ink: #121214;
+  --intro-fill: #FFFFFF;
+  --intro-fill-soft: rgba(255, 255, 255, 0.28);
+}
+
+/* Skip the intro before first paint when it already played this session, or without JS */
+html[data-intro-seen] [data-megovista-intro] {
+  display: none;
+}
+
 @theme {
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);

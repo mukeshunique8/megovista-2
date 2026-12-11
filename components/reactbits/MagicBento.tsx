@@ -21,6 +21,7 @@ import {
     Sparkles,
     Lock
 } from 'lucide-react';
+import { bentoFigures } from '@/src/content/megovista';
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -546,18 +547,18 @@ const AnalyticsVisual = () => {
 
     const rest = () => {
         if (chartRef.current) delete chartRef.current.dataset.scrub;
-        if (valueRef.current) valueRef.current.textContent = '100%';
-        if (noteRef.current) noteRef.current.textContent = '0 Penalty';
+        if (valueRef.current) valueRef.current.textContent = bentoFigures.socialSecurity.value;
+        if (noteRef.current) noteRef.current.textContent = bentoFigures.socialSecurity.note;
     };
 
     return (
         <div ref={chartRef} className={CHART_CLASS} onPointerMove={scrub} onPointerDown={scrub} onPointerLeave={rest}>
             <div className={FIGURE_CLASS}>
                 <span ref={valueRef} className={FIGURE_VALUE_CLASS}>
-                    100%
+                    {bentoFigures.socialSecurity.value}
                 </span>
                 <span ref={noteRef} className={FIGURE_NOTE_CLASS}>
-                    0 Penalty
+                    {bentoFigures.socialSecurity.note}
                 </span>
             </div>
             <div ref={plotRef} className={PLOT_CLASS}>
@@ -580,8 +581,8 @@ const BARS = [42, 58, 49, 71, 63, 88, 76];
 const DashboardVisual = () => (
     <div className={BARS_CLASS}>
         <div className={FIGURE_CLASS}>
-            <span className={FIGURE_VALUE_CLASS}>100%</span>
-            <span className={FIGURE_NOTE_CLASS}>Accuracy</span>
+            <span className={FIGURE_VALUE_CLASS}>{bentoFigures.payroll.value}</span>
+            <span className={FIGURE_NOTE_CLASS}>{bentoFigures.payroll.note}</span>
         </div>
         <div className={BARS_PLOT_CLASS}>
             {BARS.map((height, index) => (

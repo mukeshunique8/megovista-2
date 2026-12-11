@@ -17,6 +17,18 @@ export const companyContact = {
   workingHours: "Monday – Saturday: 9:30 AM – 6:30 PM",
 }
 
+// ─── INTRO LOADER (typography-only wordmark) ────────────────────────────────
+export const introContent = {
+  wordmark: "MEGOVISTA",
+  ariaLabel: "Megovista HR Solutions",
+}
+
+// ─── SERVICES BENTO CARD FIGURES (descriptive, no guarantees) ───────────────
+export const bentoFigures = {
+  socialSecurity: { value: "Pre-15th", note: "Monthly ECR cycle" },
+  payroll: { value: "Forms A–E", note: "Statutory registers" },
+}
+
 // ─── HERO SECTION CONTENT ───────────────────────────────────────────────────
 export const heroContent = {
   badge: "Modern HR Operations & Statutory Governance",
@@ -38,6 +50,12 @@ export const heroContent = {
     { value: "Zero", label: "Statutory penalty default record since inception" },
     { value: "11+", label: "Turnkey statutory & certification frameworks" },
     { value: "500+", label: "Workforce scalability — scaling with your growth" },
+  ],
+  // Compact scope strip shown in the hero's lower-left (descriptive, no guarantees)
+  highlights: [
+    { value: "EPFO · ESIC", label: "Social security filings" },
+    { value: "Payroll", label: "Multi-state registers" },
+    { value: "ISO · POSH", label: "Certification & workplace" },
   ],
   telemetryPills: [
     { label: "EPFO & ESIC Status", status: "100% On-Time Protocol" },

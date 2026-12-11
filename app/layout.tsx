@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { Plus_Jakarta_Sans, JetBrains_Mono, Playfair_Display, Inter } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { ThemeProvider } from '@/components/providers/theme-provider'
+import IntroLoader from '@/components/intro/IntroLoader'
 import './globals.css'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -60,6 +61,7 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable} ${inter.variable}`}
     >
       <body className="antialiased selection:bg-[#2563EB] selection:text-white">
+        <IntroLoader />
         <ThemeProvider
           attribute="class"
           defaultTheme={defaultTheme}
